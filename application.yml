@@ -1,0 +1,4 @@
+url: "http://localhost:8000/v1"
+api-key: "sk-unsloth-xxxx"
+model: "xxxx"
+system: "you are an expert engineer. when asking for something do not give further explaination"
