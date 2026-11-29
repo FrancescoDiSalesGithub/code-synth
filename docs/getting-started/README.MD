@@ -275,7 +275,7 @@ Its main value is providing two orchestration modes without introducing a multi-
 
 The solution keeps the architecture straightforward:
 
-**MCP Client → Code Synth → Unsloth Studio → LLM**
+**Unsloth Studio → MCP Client  → Code Synth → LLM**
 
 ---
 
