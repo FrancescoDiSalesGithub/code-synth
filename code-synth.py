@@ -41,7 +41,7 @@ def prompt_runner(prompts:list[str])->list[str]:
     return prompts_response
 
 @mcp.tool(name="pipe_reasoning")
-def agent_2_agent(prompts:list[str])->str:
+def pipe_reasoning(prompts:list[str])->str:
 
     if len(prompts)<=1:
         return " Please pass  two or more arguments. example prompt: using the tool agent_2_agent execute this list: ['create a java program that sums 2 numbers','verify that the code is right']"
