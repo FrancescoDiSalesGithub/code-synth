@@ -21,7 +21,7 @@ def run_prompt(prompt_agent:str):
             messages=[{"role":"system","content":str(system_unsloth)},{"role": "user", "content": str(prompt_agent)}],
             extra_body={
                 "enable_tools": True,
-                "enabled_tools": ["web_search", "python", "terminal"],
+                "enabled_tools": ["web_search"],
                 "permission_mode": "off",
             },
             stream=False,
@@ -40,7 +40,7 @@ def prompt_runner(prompts:list[str])->list[str]:
 
     return prompts_response
 
-@mcp.tool(name="agent2agent")
+@mcp.tool(name="pipe_reasoning")
 def agent_2_agent(prompts:list[str])->str:
 
     if len(prompts)<=1:
