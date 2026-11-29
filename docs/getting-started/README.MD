@@ -119,18 +119,12 @@ Each prompt is sent as a separate request. The result of one prompt is not autom
 **Conceptual invocation example**
 
 ```json
-{
-  "prompts": [
-    "Write a Python function that checks whether a number is prime.",
-    "Write a Java function that sorts a list of integers.",
-    "Explain the benefits of unit testing."
-  ]
-}
+run the tool prompt_runner with this list: ["create a builder design pattern in python","write a program in java that sums 2 numbers"]
 ```
 
 **Output**
 
-The tool returns a list of strings, with one response for each prompt, in execution order.
+The tool returns a list of strings, with one response for each prompt, in execution order to unsloth studio.
 
 **When to use it**
 
@@ -168,16 +162,12 @@ context: <previous stage result>
 prompt: <current stage instruction>
 ```
 
-**Example: code generation and verification**
+**Example: how to run the tool with unsloth**
 
 ```json
-{
-  "prompts": [
-    "Create a Java program that adds two numbers.",
-    "Review the code generated in the previous stage and fix any issues.",
-    "Add comments and improve the code's readability."
-  ]
-}
+
+using the tool pipe reasoning use this list:  [    "Create a Java program that adds two numbers.","Review the code generated in the previous stage and fix any issues.","Add comments and improve the code's readability."]
+
 ```
 
 **Execution flow**
@@ -250,26 +240,8 @@ In addition to text generation, the model can therefore use Unsloth Studio's `we
 
 The response is requested without streaming (`stream=False`).
 
-## 6. Configuring an MCP Client
 
-The server listens on port `9001` using HTTP transport. The exact configuration required to register it depends on the MCP client being used.
-
-For example, a client that supports HTTP-based MCP servers must be configured to connect to the MCP endpoint exposed by the running server.
-
-Check the MCP path expected by the installed FastMCP version and the client in use. The code starts the HTTP transport, but the repository does not document a specific configuration file for each client.
-
-## 7. Comparison of the Two Tools
-
-| Feature | `prompt_runner` | `pipe_reasoning` |
-|---|---|---|
-| Input | List of prompts | List of prompts |
-| Minimum number of prompts | No explicit minimum | 2 |
-| Execution | Sequential | Sequential |
-| Context passing | No | Yes, between consecutive stages |
-| Output | List of responses | String containing concatenated responses |
-| Use case | Independent tasks | Multi-stage dependent workflows |
-
-## 8. Limitations and Operational Considerations
+## 6. Limitations and Operational Considerations
 
 - **No parallel execution:** both tools process requests one at a time.
 - **No persistent memory:** context is passed explicitly only within `pipe_reasoning`.
@@ -291,39 +263,8 @@ In addition:
 - verify the permissions and behavior of tools enabled in Unsloth Studio;
 - carefully evaluate `permission_mode: "off"` before enabling tools that can perform external actions.
 
-## 9. Example Workflows
 
-### Workflow A – Independent Tasks
-
-Tool: `prompt_runner`
-
-1. Generate a Python function.
-2. Provide an example of how to use it.
-3. Explain the algorithm's time complexity.
-
-The requests are executed independently. A response is not guaranteed to have access to the results of the other requests.
-
-### Workflow B – Code Generation and Code Review
-
-Tool: `pipe_reasoning`
-
-1. Generate a Java class.
-2. Analyze the class and identify potential issues.
-3. Propose a corrected version.
-4. Improve readability and maintainability.
-
-Each stage receives the result of the previous stage as context.
-
-### Workflow C – Analysis and Refactoring
-
-Tool: `pipe_reasoning`
-
-1. Analyze a code fragment included in the prompt.
-2. Identify duplicated code and responsibilities that are not clearly separated.
-3. Propose a refactoring.
-4. Return the updated code and explain the changes.
-
-## 11. Summary
+## 7. Summary
 
 Code Synth is a lightweight MCP server that acts as a bridge between an AI client and a model available through Unsloth Studio.
 
